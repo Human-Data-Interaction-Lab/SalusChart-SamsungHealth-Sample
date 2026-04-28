@@ -42,6 +42,7 @@ import com.hdil.saluschart.core.chart.ChartMark
 import com.hdil.saluschart.core.chart.RangeChartMark
 import com.hdil.saluschart.core.chart.ReferenceLineSpec
 import com.hdil.saluschart.core.chart.chartDraw.ReferenceLineType
+import com.hdil.saluschart.core.chart.chartDraw.YAxisPosition
 import com.hdil.saluschart.ui.compose.charts.RangeBarChart
 import com.hdil.saluschart.ui.compose.charts.RangeGaugeChart
 
@@ -49,7 +50,7 @@ import com.hdil.saluschart.ui.compose.charts.RangeGaugeChart
 
 private val HRBg          = Color(0xFFF2F2F7)
 private val HRCardBg      = Color.White
-private val HROrange      = Color(0xFFFF9500)
+private val HROrange      = Color(0xFFFF7A1A)
 private val HRGray        = Color(0xFF8E8E93)
 private val HRGreen       = Color(0xFF34C759)
 private val HRBlue        = Color(0xFF007AFF)
@@ -62,7 +63,7 @@ private val monthlyRangeData = listOf(
     RangeChartMark(x = 0.0, minPoint = ChartMark(0.0,  68.0), maxPoint = ChartMark(0.0, 142.0), label = "30"),
     RangeChartMark(x = 1.0, minPoint = ChartMark(1.0,  72.0), maxPoint = ChartMark(1.0, 138.0), label = "31"),
     RangeChartMark(x = 2.0, minPoint = ChartMark(2.0,  70.0), maxPoint = ChartMark(2.0, 120.0), label = "4/1"),
-    RangeChartMark(x = 3.0, minPoint = ChartMark(3.0,  65.0), maxPoint = ChartMark(3.0,  67.0), label = "3"),
+    RangeChartMark(x = 3.0, minPoint = ChartMark(3.0,  64.0), maxPoint = ChartMark(3.0,  66.0), label = "4/3"),
     RangeChartMark(x = 4.0, minPoint = ChartMark(4.0,  71.0), maxPoint = ChartMark(4.0, 135.0), label = "10"),
     RangeChartMark(x = 5.0, minPoint = ChartMark(5.0,  74.0), maxPoint = ChartMark(5.0, 148.0), label = "11"),
     RangeChartMark(x = 6.0, minPoint = ChartMark(6.0,  70.0), maxPoint = ChartMark(6.0, 140.0), label = "12"),
@@ -150,17 +151,10 @@ private fun HRTopBar(onBack: () -> Unit) {
     }
 }
 
-// ── Monthly Overview — RangeBarChart, windowSize=7, custom Y labels (no border) ─
+// ── Monthly Overview — RangeBarChart with right-side Y-axis labels ────────────
 
 @Composable
 private fun MonthlyHRChart() {
-    // Library paddingY=40f, paddingBottom=20f from RangeBarChartMath (hardcoded).
-    // Outer Box = 240dp; chartAreaHeight = 220dp; contentPadding.top = 4dp.
-    // These offsets align the label Column with the actual chart drawing bounds.
-    val density = LocalDensity.current
-    val chartTopPad    = 4.dp + with(density) { 40f.toDp() }
-    val chartBottomPad = 16.dp + with(density) { 20f.toDp() }
-
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -172,7 +166,9 @@ private fun MonthlyHRChart() {
             data                    = monthlyRangeData,
             barColor                = HROrange,
             showTitle               = false,
-            showYAxis               = false,
+            showYAxis               = true,
+            yAxisPosition           = YAxisPosition.RIGHT,
+            yAxisFixedWidth         = 38.dp,
             windowSize              = 7,
             barWidthRatio           = 0.35f,
             barCornerRadiusFraction = 0.5f,
@@ -183,17 +179,6 @@ private fun MonthlyHRChart() {
             showLegend              = false,
             contentPadding          = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
         )
-        // Y-axis labels float on the right — no vertical border line
-        Column(
-            modifier = Modifier
-                .align(Alignment.CenterEnd)
-                .fillMaxHeight()
-                .padding(end = 6.dp, top = chartTopPad, bottom = chartBottomPad),
-            verticalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text("160", fontSize = 11.sp, color = HRGray)
-            Text("40",  fontSize = 11.sp, color = HRGray)
-        }
     }
 }
 
@@ -209,6 +194,7 @@ private fun DailyRangeCard() {
         rangeEnd      = 156f,
         recentValue   = 78f,
         unit          = "bpm",
+        recentLabel   = "Latest record 3:40 PM",
         rangeColor    = HROrange,
         trackColor    = Color(0xFFE5E5EA),
         textGray      = HRGray,

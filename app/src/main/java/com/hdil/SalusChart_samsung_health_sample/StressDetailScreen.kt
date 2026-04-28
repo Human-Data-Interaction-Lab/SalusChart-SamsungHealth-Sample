@@ -243,7 +243,7 @@ private fun StressSummaryCard() {
                 segments = stressGaugeSegments,
                 markerRatio = 0.42f,
                 markerColor = StressLow,
-                label = "",
+                label = "Low",
                 bubbleColor = Color.Transparent,
                 bubbleTextColor = Color.Transparent,
                 barHeight = 50.dp,

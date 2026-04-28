@@ -55,9 +55,9 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
-    implementation("io.github.hdilys:saluschart-ui-compose:0.1.5")
-    implementation("io.github.hdilys:saluschart-ui-theme:0.1.5")
-    implementation("io.github.hdilys:saluschart-core-chart:0.1.5")
-    implementation("io.github.hdilys:saluschart-data-model:0.1.5")
+    implementation("io.github.hdilys:saluschart-ui-compose:0.1.6")
+    implementation("io.github.hdilys:saluschart-ui-theme:0.1.6")
+    implementation("io.github.hdilys:saluschart-core-chart:0.1.6")
+    implementation("io.github.hdilys:saluschart-data-model:0.1.6")
     implementation("androidx.compose.material:material-icons-extended")
 }
