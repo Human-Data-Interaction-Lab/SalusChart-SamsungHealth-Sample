@@ -503,20 +503,6 @@ private fun StageLegend(percent: String, label: String, duration: String, color:
 }
 
 @Composable
-private fun CollapsedSection(title: String) {
-    Box(
-        modifier = Modifier
-            .padding(horizontal = 14.dp)
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(28.dp))
-            .background(SleepCardBg)
-            .padding(horizontal = 24.dp, vertical = 20.dp)
-    ) {
-        SectionTitle(title)
-    }
-}
-
-@Composable
 private fun SleepScoreIllustration(modifier: Modifier = Modifier) {
     Canvas(modifier) {
         val green = Color(0xFF147A4E)

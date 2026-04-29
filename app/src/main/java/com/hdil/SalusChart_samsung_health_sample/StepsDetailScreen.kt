@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -49,7 +48,6 @@ private val StepsGreen = Color(0xFF15C972)
 private val StepsText = Color(0xFF17181C)
 private val StepsMuted = Color(0xFF85878F)
 private val StepsAxis = Color(0xFFD5D6DA)
-private val StepsOff = Color(0xFFC9CACE)
 
 private val stepsDayData = listOf(
     ChartMark(0.0, 3500.0, "3/24"),

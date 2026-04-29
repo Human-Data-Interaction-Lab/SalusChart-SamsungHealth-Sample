@@ -108,15 +108,6 @@ private val stressThroughDayData = listOf(
     ChartMark(17.0, 47.0)
 )
 
-private val stressDailyAverageLine = ReferenceLineSpec(
-    type = ReferenceLineType.THRESHOLD,
-    y = 50.0,
-    color = StressModerate.copy(alpha = 0.65f),
-    strokeWidth = 1.dp,
-    style = LineStyle.DASHED,
-    showLabel = false
-)
-
 private val stressYAxisLabels = listOf(
     ReferenceLineSpec(
         type = ReferenceLineType.THRESHOLD,

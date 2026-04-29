@@ -1,10 +1,9 @@
 package com.hdil.SalusChart_samsung_health_sample
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -27,14 +26,12 @@ import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.outlined.Air
 import androidx.compose.material.icons.outlined.Bedtime
 import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.FitnessCenter
 import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material.icons.outlined.Star
-import androidx.compose.material.icons.outlined.WaterDrop
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -50,7 +47,6 @@ import com.hdil.saluschart.core.chart.ChartMark
 import com.hdil.saluschart.core.chart.ProgressChartMark
 import com.hdil.saluschart.core.chart.RangeChartMark
 import com.hdil.saluschart.ui.compose.charts.MiniActivityRings
-import com.hdil.saluschart.ui.compose.charts.MinimalBarChart
 import com.hdil.saluschart.ui.compose.charts.MinimalGaugeChart
 import com.hdil.saluschart.ui.compose.charts.MinimalGaugeSegment
 import com.hdil.saluschart.ui.compose.charts.MinimalHorizontalStackedBar
@@ -65,7 +61,6 @@ private val SHCardBg     = Color.White
 private val SHGray       = Color(0xFF8E8E93)
 private val SHOrange     = Color(0xFFFF9500)
 private val SHDot        = Color(0xFFFF6B35)
-private val SHBlue       = Color(0xFF5B8FD6)
 private val SHSleepLight = Color(0xFF6B7ACA)
 
 // ── Sample chart data ─────────────────────────────────────────────────────────
@@ -102,18 +97,6 @@ private val stressGaugeSegments = listOf(
     MinimalGaugeSegment(fraction = 0.2f, color = Color(0xFF34C759)),
     MinimalGaugeSegment(fraction = 0.2f, color = Color(0xFFFFCC00)),
     MinimalGaugeSegment(fraction = 0.2f, color = Color(0xFFFF9500))
-)
-
-private val glucoseData = listOf(
-    ChartMark(0.0, 85.0), ChartMark(1.0, 92.0), ChartMark(2.0, 78.0),
-    ChartMark(3.0, 88.0), ChartMark(4.0, 95.0), ChartMark(5.0, 82.0),
-    ChartMark(6.0, 90.0)
-)
-
-private val bloodOxygenData = listOf(
-    ChartMark(0.0, 98.0), ChartMark(1.0, 97.0), ChartMark(2.0, 99.0),
-    ChartMark(3.0, 98.0), ChartMark(4.0, 96.0), ChartMark(5.0, 97.0),
-    ChartMark(6.0, 98.0)
 )
 
 // ── Main Screen ───────────────────────────────────────────────────────────────
@@ -175,17 +158,6 @@ private fun TopBar() {
 }
 
 // ── Card shell ────────────────────────────────────────────────────────────────
-
-@Composable
-private fun SHCard(content: @Composable BoxScope.() -> Unit) {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(SHCardBg),
-        content = content
-    )
-}
 
 // Unified layout: icon + value + unit / description / (bubble +) chart
 @Composable

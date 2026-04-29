@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -52,7 +51,6 @@ private val HRBg          = Color(0xFFF2F2F7)
 private val HRCardBg      = Color.White
 private val HROrange      = Color(0xFFFF7A1A)
 private val HRGray        = Color(0xFF8E8E93)
-private val HRGreen       = Color(0xFF34C759)
 private val HRBlue        = Color(0xFF007AFF)
 private val HRRestingZone = Color(0xFFFFCC80)
 private val HRSeparator   = Color(0xFFE5E5EA)
